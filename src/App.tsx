@@ -6,6 +6,7 @@ import { useContextMenu } from '@windeath44/core/context-menu';
 import { useKernel } from '@windeath44/core/react';
 import { Taskbar } from './Taskbar';
 import { NotepadApp } from './apps/NotepadApp';
+import { DevToolsApp } from './apps/DevToolsApp';
 
 function WindowRenderer() {
   const { windows } = useWindowManager();
@@ -55,6 +56,22 @@ export default function App() {
     });
   }
 
+  function openDevTools() {
+    const proc = kernel.spawn({
+      name: 'devtools',
+      kind: 'app',
+      parentPid: kernel.initProcess.pid,
+      metadata: { displayName: 'DevTools', version: '1.0.0', packageId: 'app.devtools' },
+    });
+    openWindow({
+      pid: proc.pid,
+      title: 'DevTools',
+      initialSize: { width: 680, height: 400 },
+      initialPosition: { x: 120, y: 120 },
+      children: <DevToolsApp />,
+    });
+  }
+
   function handleDesktopContextMenu(e: React.MouseEvent) {
     e.preventDefault();
     showContextMenu({
@@ -62,6 +79,7 @@ export default function App() {
       y: e.clientY,
       items: [
         { id: 'open-notepad', type: 'action', label: 'Open Notepad', onClick: openNotepad },
+        { id: 'open-devtools', type: 'action', label: 'Open DevTools', onClick: openDevTools },
         { id: 'sep1', type: 'separator' },
         {
           id: 'notify',

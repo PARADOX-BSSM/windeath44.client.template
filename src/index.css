@@ -351,3 +351,84 @@ button {
   color: var(--wd-color-text-muted, #a6adc8);
   text-align: right;
 }
+
+/* ── DevTools app ────────────────────────────────────────────────────────── */
+
+.devtools {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.devtools-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--wd-color-border, #585b70);
+  flex-shrink: 0;
+}
+
+.devtools-tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--wd-color-text-muted, #a6adc8);
+  border-bottom: 2px solid transparent;
+  transition: color var(--wd-transition-fast, 100ms ease);
+}
+
+.devtools-tab:hover {
+  color: var(--wd-color-text, #cdd6f4);
+}
+
+.devtools-tab.active {
+  color: var(--wd-color-primary, #89b4fa);
+  border-bottom-color: var(--wd-color-primary, #89b4fa);
+}
+
+.devtools-body {
+  flex: 1;
+  overflow: auto;
+}
+
+.devtools-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.devtools-table th {
+  text-align: left;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--wd-color-text-muted, #a6adc8);
+  border-bottom: 1px solid var(--wd-color-border, #585b70);
+  position: sticky;
+  top: 0;
+  background: var(--wd-color-surface, #313244);
+}
+
+.devtools-table td {
+  padding: 5px 10px;
+  color: var(--wd-color-text, #cdd6f4);
+  border-bottom: 1px solid color-mix(in srgb, var(--wd-color-border, #585b70) 40%, transparent);
+  white-space: nowrap;
+}
+
+.devtools-table tr:hover td {
+  background: var(--wd-color-surface-hover, #45475a);
+}
+
+.devtools-mono {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.devtools-muted {
+  color: var(--wd-color-text-muted, #a6adc8);
+}
+
+.devtools-badge {
+  font-size: 11px;
+  font-weight: 500;
+}
