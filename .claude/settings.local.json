@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm info *)",
+      "Read(//home/bitbyte08/문서/windeath44/**)",
+      "Bash(pnpm init *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5174/)",
+      "Bash(git -C /home/bitbyte08/문서/windeath44/core status)",
+      "Bash(git -C /home/bitbyte08/문서/windeath44/core log --oneline -5)",
+      "Bash(git *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm exec *)"
+    ]
+  }
+}
