@@ -1,13 +1,13 @@
-import { useState, useMemo, type ComponentType, type CSSProperties, type ReactNode } from 'react';
-import { PduiRenderer, ComponentRegistry } from '@windeath44/core/pdui';
+import { useState, useMemo, type ComponentType } from 'react';
+import { PduiRenderer, defaultRegistry } from '@windeath44/core/pdui';
 import type { PduiDocument } from '@windeath44/core/pdui';
 
-// npm dist에서 builtins side effect가 tree-shaking으로 제거되는 코어 버그 우회:
-// 필요한 컴포넌트를 직접 등록한 로컬 레지스트리 사용
-const notepadRegistry = new ComponentRegistry();
+const notepadRegistry = defaultRegistry.extend();
 
 function Textarea({ placeholder, value, onChange }: {
-  placeholder?: string; value?: string; onChange?: (v: string) => void;
+  placeholder?: string;
+  value?: string;
+  onChange?: (v: string) => void;
 }) {
   return (
     <textarea
@@ -19,26 +19,8 @@ function Textarea({ placeholder, value, onChange }: {
   );
 }
 
-function Container({ layout = 'vertical', gap = 0, padding = 0, style, children }: {
-  layout?: 'vertical' | 'horizontal' | 'grid'; gap?: number; padding?: number;
-  style?: CSSProperties; children?: ReactNode;
-}) {
-  return (
-    <div data-pdui-widget="Container" style={{ display: 'flex', flexDirection: layout === 'horizontal' ? 'row' : 'column', gap, padding, ...style }}>
-      {children}
-    </div>
-  );
-}
-
-function Label({ text, style }: { text?: string; style?: CSSProperties }) {
-  return <span data-pdui-widget="Label" style={style}>{text}</span>;
-}
-
 notepadRegistry.register('Textarea', Textarea as ComponentType<Record<string, unknown>>);
-notepadRegistry.register('Container', Container as ComponentType<Record<string, unknown>>);
-notepadRegistry.register('Label', Label as ComponentType<Record<string, unknown>>);
 
-// 현재 텍스트를 받아 PduiDocument를 생성
 function makeDoc(text: string): PduiDocument {
   return {
     version: 1,

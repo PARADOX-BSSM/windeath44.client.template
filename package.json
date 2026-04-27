@@ -12,7 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@windeath44/core": "npm:@windeath44/core@^0.1.1",
+    "@windeath44/core": "^0.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
