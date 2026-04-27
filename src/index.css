@@ -1,0 +1,353 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--wd-font-family, system-ui, sans-serif);
+  font-size: var(--wd-font-size-base, 14px);
+  color: var(--wd-color-text, #cdd6f4);
+  background: var(--wd-color-background, #1e1e2e);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* ── Window chrome (core [data-window-id]) ─────────────────────────────── */
+
+[data-window-id] {
+  display: flex;
+  flex-direction: column;
+  background: var(--wd-color-surface, #313244);
+  border: 1px solid var(--wd-color-border, #585b70);
+  border-radius: 8px;
+  box-shadow: var(--wd-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.6));
+  overflow: hidden;
+}
+
+/* minimized: inline style sets display:none — no override needed */
+
+[data-testid^="window-chrome-"] {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  gap: 4px;
+  background: var(--wd-color-surface-hover, #45475a);
+  border-bottom: 1px solid var(--wd-color-border, #585b70);
+  flex-shrink: 0;
+}
+
+[data-testid^="window-chrome-"] span {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--wd-color-text, #cdd6f4);
+}
+
+[data-testid^="window-chrome-"] button {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wd-color-text, #cdd6f4);
+  transition: background var(--wd-transition-fast, 100ms ease);
+  flex-shrink: 0;
+}
+
+[data-testid^="window-chrome-"] button:hover {
+  background: var(--wd-color-border, #585b70);
+}
+
+[data-testid^="window-chrome-"] button[aria-label="close"]:hover {
+  background: var(--wd-color-danger, #f38ba8);
+  color: #1e1e2e;
+}
+
+/* ── Context menu (core [data-windeath44-context-menu]) ─────────────────── */
+
+[data-windeath44-context-menu] {
+  background: var(--wd-color-surface, #313244);
+  border: 1px solid var(--wd-color-border, #585b70);
+  border-radius: 8px;
+  box-shadow: var(--wd-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.5));
+  padding: 4px;
+  min-width: 160px;
+}
+
+[data-windeath44-context-menu] [role="menuitem"] {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--wd-color-text, #cdd6f4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background var(--wd-transition-fast, 100ms ease);
+}
+
+[data-windeath44-context-menu] [role="menuitem"]:hover {
+  background: var(--wd-color-surface-hover, #45475a);
+}
+
+[data-windeath44-context-menu] hr {
+  border: none;
+  border-top: 1px solid var(--wd-color-border, #585b70);
+  margin: 4px 0;
+}
+
+[data-windeath44-context-menu] [data-testid="shortcut"] {
+  font-size: 11px;
+  color: var(--wd-color-text-muted, #a6adc8);
+}
+
+/* ── Taskbar ─────────────────────────────────────────────────────────────── */
+
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--wd-color-surface, #313244);
+  border-top: 1px solid var(--wd-color-border, #585b70);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  z-index: 9000;
+}
+
+.taskbar-windows {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.taskbar-btn {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--wd-color-text, #cdd6f4);
+  transition: background var(--wd-transition-fast, 100ms ease);
+}
+
+.taskbar-btn.active {
+  background: var(--wd-color-primary, #89b4fa);
+  color: #1e1e2e;
+}
+
+.taskbar-btn.minimized {
+  background: var(--wd-color-surface-hover, #45475a);
+}
+
+.taskbar-btn:hover {
+  background: var(--wd-color-surface-hover, #45475a);
+}
+
+.taskbar-clock {
+  font-size: 12px;
+  color: var(--wd-color-text, #cdd6f4);
+}
+
+/* ── Desktop icon ────────────────────────────────────────────────────────── */
+
+.desktop-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--wd-color-surface, #313244);
+  border: 1px solid var(--wd-color-border, #585b70);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: background var(--wd-transition-fast, 100ms ease);
+}
+
+.desktop-icon:hover {
+  background: var(--wd-color-surface-hover, #45475a);
+}
+
+.desktop-icon-label {
+  font-size: 11px;
+  color: var(--wd-color-text, #cdd6f4);
+  text-shadow: 0 1px 3px #000;
+}
+
+/* ── Notification toasts ─────────────────────────────────────────────────── */
+
+.toast-stack {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9500;
+  max-width: 320px;
+  pointer-events: auto;
+}
+
+.toast {
+  background: var(--wd-color-surface, #313244);
+  border: 1px solid var(--wd-color-border, #585b70);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: var(--wd-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.5));
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.toast-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--wd-color-text, #cdd6f4);
+}
+
+.toast-desc {
+  font-size: 12px;
+  color: var(--wd-color-text-muted, #a6adc8);
+  margin-top: 2px;
+}
+
+.toast-close {
+  font-size: 14px;
+  color: var(--wd-color-text-muted, #a6adc8);
+  flex-shrink: 0;
+}
+
+/* ── pdui built-in widgets ───────────────────────────────────────────────── */
+
+[data-pdui-widget="Button"] {
+  padding: 6px 14px;
+  border-radius: var(--wd-border-radius, 6px);
+  font-size: var(--wd-font-size-base, 14px);
+  background: var(--wd-color-primary, #89b4fa);
+  color: #1e1e2e;
+  transition: background var(--wd-transition-fast, 100ms ease);
+}
+
+[data-pdui-widget="Button"]:hover {
+  background: var(--wd-color-primary-hover, #74a8f7);
+}
+
+[data-pdui-widget="Button"][data-variant="danger"] {
+  background: var(--wd-color-danger, #f38ba8);
+}
+
+[data-pdui-widget="Button"]:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+[data-pdui-widget="Label"] {
+  color: var(--wd-color-text, #cdd6f4);
+  font-size: var(--wd-font-size-base, 14px);
+}
+
+[data-pdui-widget="Label"][data-variant="caption"] {
+  font-size: var(--wd-font-size-sm, 12px);
+  color: var(--wd-color-text-muted, #a6adc8);
+}
+
+[data-pdui-widget="TextInput"],
+[data-pdui-widget="Select"] {
+  padding: 6px 10px;
+  border-radius: var(--wd-border-radius, 6px);
+  border: 1px solid var(--wd-color-border, #585b70);
+  background: var(--wd-color-surface, #313244);
+  color: var(--wd-color-text, #cdd6f4);
+  font-size: var(--wd-font-size-base, 14px);
+  outline: none;
+  transition: border-color var(--wd-transition-fast, 100ms ease);
+}
+
+[data-pdui-widget="TextInput"]:focus,
+[data-pdui-widget="Select"]:focus {
+  border-color: var(--wd-color-primary, #89b4fa);
+}
+
+[data-pdui-widget="Checkbox"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wd-color-text, #cdd6f4);
+  font-size: var(--wd-font-size-base, 14px);
+  cursor: pointer;
+}
+
+[data-pdui-widget="List"] {
+  padding-left: 20px;
+  color: var(--wd-color-text, #cdd6f4);
+  font-size: var(--wd-font-size-base, 14px);
+}
+
+/* ── Notepad app ─────────────────────────────────────────────────────────── */
+
+.notepad {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+}
+
+.notepad-editor {
+  flex: 1;
+  resize: none;
+  background: var(--wd-color-surface, #313244);
+  color: var(--wd-color-text, #cdd6f4);
+  border: 1px solid var(--wd-color-border, #585b70);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 13px;
+  outline: none;
+}
+
+.notepad-status {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--wd-color-text-muted, #a6adc8);
+  text-align: right;
+}
